@@ -26,7 +26,7 @@
 
             <div class="campo">
 
-                
+
                 <div class="seletor-perfil">
                     <button class="aba-perfil ativo" onclick="mudarPerfil('comprador')" id="btn-comprador">Sou Comprador
                         /
@@ -38,14 +38,13 @@
                 <label for="busca-produto">Digite o nome do produto:</label>
 
                 <div class="campo-busca-container">
-                    <input type="search" id="busca-produto" placeholder="buscar produto"
-                        autocomplete="off">
+                    <input type="search" id="busca-produto" placeholder="buscar produto" autocomplete="off">
                     <button type="submit" id="btn-buscar">Buscar</button>
                     <!--Caixa onde as divs de resultado vao aparecer-->
                     <div id="lista-resultados" class="caixa-resultados"></div>
                 </div>
 
-               
+
                 <!--LOCAL QUE SELECIONA SE VOCE PRODUS OU APEMAS COMPRA-->
 
 
@@ -56,14 +55,23 @@
                     <h2>Calculadora de Carga</h2>
                     <p>produto selecionado: <span id="calc-nome-produto"></span></p>
                     <p>Preço CEASA: R$ <span id="calc-preco-ceasa"></span></p>
+
                     <div id="form-comprador">
 
                         <div class="inputs-calculo">
                             <label for="calc-quantidade">Quantidade (caixas/unid):</label>
-                            <input type="number" id="calc-quantidade" value="1" min="1">
+                            <input type="number" id="calc-quantidade" value="1" min="1" >
 
                             <label for="calc-frete">Valor do Frete (R$):</label>
                             <input type="number" id="calc-frete" value="0" min="0" step="0.01" placeholder="Ex: 150.00">
+
+
+<!--OPÇOES DE FRETE COMPRADOR ===============================-->
+                            <select name="" id="calc-tipo-frete">
+                                <option value="caixa">Por Caixa (R$)</option>
+                                <option value="fechado">Viagem Fechada</option>
+                            </select>
+
 
                             <label for="calc-margem">Margem de Lucro desejada (%):</label>
                             <input type="number" id="calc-margem" value="30" min="0">
@@ -83,28 +91,39 @@
                         <!--QUANTIDADE DAS CAIXAS-->
                         <label for="prod-quantidade">Quantidade de caixas/maços/sacas:</label>
                         <input type="number" id="prod-quantidade" value="0" min="1">
- <!--PREÇO DAS VENDAS-->
-                       <!--
+                        <!--PREÇO DAS VENDAS-->
+                        <!--
  CASO PRECISE ISSO DAQUI E SO PARA UMA EVENTUAL VENDA EM PATIO
  PERMITINDO QUE USUARIO PUDESSE COLOCAR PREÇO DIFERENTE DO QUE O DA CEASA
                        <label for="prod-preco-venda">Preço de venda: </label>
                         <input type="number"id="prod-preco-venda" step="0.01">
                         
-                        --> 
- <!--CUSTOS DA PRODUÇÃO-->
-                         <label for="prod-custo-caixa">Custo de produção por Caixa (R$): </label>
-                        <input type="number"id="prod-custo-caixa" step="0.01" placeholder="Ex: 25.00">
- <!--FRETE ATÉ O CEASA (R$)-->
-                         <label for="prod-frete">Frete até a CEASA(R$): </label>
-                        <input type="number"id="prod-frete" value="0" min="0" step="0.01">
- <!--COMISSÃO CEASA-->
-                         <label for="prod-comissao">Taxa/Comissão CEASA (%)</label>
-                        <input type="number"id="prod-comissao" value="8" min="0" max="100">
+                        -->
+                        <!--CUSTOS DA PRODUÇÃO-->
+                        <label for="prod-custo-caixa">Custo de produção por Caixa (R$): </label>
+                        <input type="number" id="prod-custo-caixa" step="0.01" placeholder="Ex: 25.00">
+
+
+                        <!--FRETE ATÉ O CEASA (R$)-->
+
+
+                        <label for="prod-frete">Frete até a CEASA(R$): </label>
+                        <input type="number" id="prod-frete" value="0" min="0" step="0.01">
+
+<!--OPÇOES DE FRETE  PRODUTOR================================-->
+                        <select name="" id="prod-tipo-frete">
+                            <option value="caixa">Por Caixa (R$)</option>
+                            <option value="fechado">Viagem Fechada</option>
+                        </select>
+
+                        <!--COMISSÃO CEASA-->
+                        <label for="prod-comissao">Taxa/Comissão CEASA (%)</label>
+                        <input type="number" id="prod-comissao" value="8" min="0" max="100">
 
                         <p>Faturamento Bruto: R$ <span id="res-prod-bruto">0.00</span></p>
 
                         <p>Despesas Totais: R$ <span id="res-prod-custos">0.00</span></p>
-                        
+
                         <p>Lucro Líquido Estimado: R$ <span id="res-lucro-liquido">0.00</span></p>
 
                         <button type="button" onclick="calcularProdutor()">Calcular Lucro</button>

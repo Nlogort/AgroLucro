@@ -8,7 +8,7 @@ fetch('produtos.json')
         listaProdutos = dados;
         console.log("Produtos carregados com sucesso!", listaProdutos.length);
 
-      
+
     })
     .catch(erro => console.log("Erro ao carregar o JSON:", erro));
 
@@ -55,26 +55,6 @@ function exibirResultadosNaTela(produtos) {
 
 }
 
-// 1. O usuário clica no botão "Buscar"
-botaoBuscar.addEventListener('click', () => {
-    const termoPesquisado = inputBusca.value.trim();
-
-    // 2. Procuramos na nossa lista usando o .find() que você entendeu
-    const produtoEncontrado = listaProdutos.find(produto =>
-        produto.nome.toLowerCase() === termoPesquisado.toLowerCase()
-    );
-
-    // 3. Verificamos se achamos e "chamamos" a variável para preencher a tela
-    if (produtoEncontrado) {
-        // Aqui pegamos os elementos do HTML e jogamos os dados de dentro da nossa variável
-        document.getElementById('calc-preco-ceasa').textContent = `R$ ${produtoEncontrado.preco.toFixed(2)}`;
-
-        console.log("Mostrando dados do produto:", produtoEncontrado.nome);
-    } else {
-        alert("Produto não encontrado!");
-    }
-});
-
 
 
 const campoBusca = document.querySelector('.campo')
@@ -83,29 +63,29 @@ inputBusca.addEventListener('focus', () => {
 })
 
 // BUSCAR COM ENTER=============================================
-function executarBusca(){
-   const termoPesquisado = inputBusca.value.trim().toLowerCase();
+function executarBusca() {
+    const termoPesquisado = inputBusca.value.trim().toLowerCase();
 
-   if (termoPesquisado === "") return;
+    if (termoPesquisado === "") return;
 
-   const produtoEncontrado = listaProdutos.find(produto => produto.nome.toLowerCase().includes(termoPesquisado));
+    const produtoEncontrado = listaProdutos.find(produto => produto.nome.toLowerCase().includes(termoPesquisado));
 
-   if (produtoEncontrado){
-    selecionarProduto(produtoEncontrado.nome, produtoEncontrado.preco);
-   }else{
-    alert("produto nao encontrado")
-   }
+    if (produtoEncontrado) {
+        selecionarProduto(produtoEncontrado.nome, produtoEncontrado.preco);
+    } else {
+        alert("produto nao encontrado")
+    }
 }
 // Essa mizeria faz parte da busca com o enter==================
 
- botaoBuscar.addEventListener('click', executarBusca );
-    inputBusca.addEventListener('keydown', (e) =>{
-        if (e.key === 'Enter'){
+botaoBuscar.addEventListener('click', executarBusca);
+inputBusca.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
 
-            e.preventDefault();
-            executarBusca()
-        }
-    })
+        e.preventDefault();
+        executarBusca()
+    }
+})
 //==============================================================
 
 
@@ -132,17 +112,31 @@ function selecionarProduto(nome, preco) {
 }
 //CALCULADORA DO REVENDEDOR==================================
 function calcularMargem() {
+
     // 1. Pega os valores digitados nos inputs e transforma em número (Number)
     // O "|| 0" evita erro caso o usuário apague o campo e deixe vazio
     const quantidade = Number(document.getElementById('calc-quantidade').value) || 0;
     const frete = Number(document.getElementById('calc-frete').value) || 0;
+
+    const tipoFrete = document.getElementById('calc-tipo-frete').value;
+
     const margem = Number(document.getElementById('calc-margem').value) || 0;
 
     // 2. Faz as contas básicas
-    const custoTotal = (precoProdutoSelecionado * quantidade) + frete;
+ let freteTotal = 0;
+    if (tipoFrete === 'caixa') {
+        freteTotal = frete * quantidade;
+    } else {
+        freteTotal = frete;
+    }
+
+    const custoTotal = (precoProdutoSelecionado * quantidade)+ freteTotal;
+
     const custoUnitario = quantidade > 0 ? (custoTotal / quantidade) : 0;
     const vendaTotal = custoTotal + (custoTotal * (margem / 100));
     const lucroLiquido = vendaTotal - custoTotal;
+
+   
 
     // 3. Atualiza os textos na tela com 2 casas decimais
     document.getElementById('res-custo-total').textContent = custoTotal.toFixed(2);
@@ -156,21 +150,32 @@ function calcularProdutor() {
     const quantidadeCaixas = Number(document.getElementById('prod-quantidade').value) || 0;
     // const precoVendas = Number(document.getElementById('prod-preco-venda').value) ||0;
     const custoProducao = Number(document.getElementById('prod-custo-caixa').value) || 0;
+
+    const tipoFrete = document.getElementById('prod-tipo-frete').value;
+
     const custoFrete = Number(document.getElementById('prod-frete').value) || 0;
     const custoComissao = Number(document.getElementById('prod-comissao').value) || 0;
 
     // passo 2
+ let freteTotal = 0;
+    if (tipoFrete === 'caixa') {
+        freteTotal = custoFrete * quantidadeCaixas;
+    } else {
+        freteTotal = custoFrete;
+    }
 
     const ganhoBruto = precoProdutoSelecionado * quantidadeCaixas;
     const custoCaixa = quantidadeCaixas * custoProducao;
 
     //vai ser o custo da produção entao ela diminui do valor geral  
     const custoTaxa = ganhoBruto * (custoComissao / 100)
-    const despesasTotais = custoCaixa + custoFrete + custoTaxa;
+    const despesasTotais = custoCaixa + freteTotal + custoTaxa;
     const lucroLiquido = ganhoBruto - despesasTotais
+
+   
     // 3 passo
     document.getElementById('res-prod-bruto').textContent = ganhoBruto.toFixed(2);
-        document.getElementById('res-prod-custos').textContent =despesasTotais.toFixed(2);
+    document.getElementById('res-prod-custos').textContent = despesasTotais.toFixed(2);
     document.getElementById('res-lucro-liquido').textContent = lucroLiquido.toFixed(2);
 }
 
