@@ -14,8 +14,8 @@
         <div class="logo">AgroLucro</div>
 
         <nav>
-            <a href="#calculadora">Calculadora</a>
-            <a href="#historico">Minhas Cargas</a>
+            <button type="button" onclick="mudarAba('calculadora')">Calculadora</button>
+            <button type="button" onclick="mudarAba('historico')">Histórico</button>
 
         </nav>
 
@@ -52,6 +52,10 @@
                 <!--/////////////////////////////////////////////////////////-->
 
                 <div id="painel-calculadora" class="painel-escondido">
+
+                    <label for="data-entrega">Data da entrega/ operação</label>
+                    <input type="date" id="data-entrega">
+
                     <h2>Calculadora de Carga</h2>
                     <p>produto selecionado: <span id="calc-nome-produto"></span></p>
                     <p>Preço CEASA: R$ <span id="calc-preco-ceasa"></span></p>
@@ -60,13 +64,13 @@
 
                         <div class="inputs-calculo">
                             <label for="calc-quantidade">Quantidade (caixas/unid):</label>
-                            <input type="number" id="calc-quantidade" value="1" min="1" >
+                            <input type="number" id="calc-quantidade" value="1" min="1">
 
                             <label for="calc-frete">Valor do Frete (R$):</label>
                             <input type="number" id="calc-frete" value="0" min="0" step="0.01" placeholder="Ex: 150.00">
 
 
-<!--OPÇOES DE FRETE COMPRADOR ===============================-->
+                            <!--OPÇOES DE FRETE COMPRADOR ===============================-->
                             <select name="" id="calc-tipo-frete">
                                 <option value="caixa">Por Caixa (R$)</option>
                                 <option value="fechado">Viagem Fechada</option>
@@ -84,6 +88,8 @@
                             <p>Lucro Líquido Estimado: R$ <span id="res-lucro">0.00</span></p>
 
                             <button type="button" onclick="calcularMargem()">calcular</button>
+
+
                         </div>
                     </div>
 
@@ -110,7 +116,7 @@
                         <label for="prod-frete">Frete até a CEASA(R$): </label>
                         <input type="number" id="prod-frete" value="0" min="0" step="0.01">
 
-<!--OPÇOES DE FRETE  PRODUTOR================================-->
+                        <!--OPÇOES DE FRETE  PRODUTOR================================-->
                         <select name="" id="prod-tipo-frete">
                             <option value="caixa">Por Caixa (R$)</option>
                             <option value="fechado">Viagem Fechada</option>
@@ -127,14 +133,26 @@
                         <p>Lucro Líquido Estimado: R$ <span id="res-lucro-liquido">0.00</span></p>
 
                         <button type="button" onclick="calcularProdutor()">Calcular Lucro</button>
+
+
+
+
                     </div>
+
+                    <button type="button" onclick="salvarCarga()">Salvar em minhas cargas</button>
 
                 </div>
             </div>
 
-
-
         </section>
+
+
+        <section id="historico" class="container escondido">
+            <h2>Minhas Cargas Salvas</h2>
+            <p>Lucro Total Acumulado: R$ <span id="total-acumulado">0.00</span></p>
+            <div id="lista-cargas-salvas"></div>
+        </section>
+
     </main>
     <script src="script.js"></script>
 </body>

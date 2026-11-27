@@ -1,6 +1,7 @@
 let listaProdutos = []
 let precoProdutoSelecionado = 0;
-
+let perfilAtual = 'comprador'
+let minhasCargas = JSON.parse(localStorage.getItem('agrolucro_cargas')) || [];
 
 fetch('produtos.json')
     .then(resposta => resposta.json())
@@ -181,6 +182,9 @@ function calcularProdutor() {
 
 //MUDAR O PERFIL==============================================
 function mudarPerfil(perfil) {
+    perfilAtual = perfil
+
+
     const comprador = document.getElementById('form-comprador');
     const produtor = document.getElementById('form-produtor');
     //BOTOES DE CADA UM
@@ -199,4 +203,29 @@ function mudarPerfil(perfil) {
         botaoComprador.classList.remove('ativo');
         botaoProdutor.classList.add('ativo');
     }
+}
+
+// CAMPO PARA MUDAR DE ABA ===========================
+function mudarAba(aba){
+    const calculadora = document.getElementById('calculadora')
+    const historico = document.getElementById('historico')
+
+    if(aba === 'calculadora'){
+        calculadora.classList.remove('escondido');
+        historico.classList.add('escondido');
+    }else{
+        calculadora.classList.add('escondido')
+        historico.classList.remove('escondido')
+        renderizarCargas()
+    }
+}
+
+function renderizarCargas(){
+console.log("Abriu a desgraça da aba de historico graças a Deus")
+}
+
+
+
+function salvarCarga(){
+
 }

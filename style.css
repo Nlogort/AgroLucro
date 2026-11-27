@@ -44,11 +44,6 @@ border-top: 2px dashed #e0e0e0;
 .caixa-resultados:empty{display: none;}
 
 
-.item-resultado {
-    padding: 10px;
-    cursor: pointer;
-    border-bottom: 1px solid #eee;
-}
 
 .item-resultado:hover {
     background-color: #f1f8e9;
@@ -105,3 +100,4 @@ border-top: 2px dashed #e0e0e0;
     background-color: #2e7d32;
     color: white;
 }
+
