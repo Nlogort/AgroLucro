@@ -227,5 +227,42 @@ console.log("Abriu a desgraça da aba de historico graças a Deus")
 
 
 function salvarCarga(){
+const dataEntrega = document.getElementById('data-entrega').value
+if (!dataEntrega){
+    alert('selecione a data da entrega')
+    return;
+
+}
+
+let qtd = 0;
+let gastoTotal = 0;
+let lucro = 0;
+
+if(perfilAtual==='comprador'){
+    qtd = Number(document.getElementById('calc-quantidade').value);
+
+    gastoTotal= Number(document.getElementById('res-custo-total').textContent)
+
+    lucro= Number(document.getElementById('res-lucro').textContent);
+} else{
+     qtd = Number(document.getElementById('prod-quantidade').value);
+
+    gastoTotal= Number(document.getElementById('res-prod-custos').textContent)
+
+    lucro= Number(document.getElementById('res-lucro-liquido').textContent);
+}
+const novaCarga = {
+    id: Date.now(),
+    perfil: perfilAtual === 'comprador' ? 'Comprador' : 'Produtor',
+    produto: document.getElementById('calc-nome-produto').textContent,
+    data: dataEntrega,
+    quantidade: qtd,
+    gasto: gastoTotal,
+    lucro: lucro
+};
+
+minhasCargas.push(novaCarga);
+    localStorage.setItem('agrolucro_cargas', JSON.stringify(minhasCargas));
+    alert("Carga salva com sucesso!");
 
 }

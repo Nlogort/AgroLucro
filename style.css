@@ -16,15 +16,6 @@
     background-color: #f9fbf9;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
-.campo-escondido{
-    display: none;
-}
-.campo-visivel{
-display: block;
-margin-top: 20px;
-padding-top: 20px;
-border-top: 2px dashed #e0e0e0;
-}
 
 .caixa-resultados {
     position: absolute;
@@ -45,11 +36,6 @@ border-top: 2px dashed #e0e0e0;
 
 
 
-.item-resultado:hover {
-    background-color: #f1f8e9;
-    /* Efeito verdinho quando passa o mouse */
-}
-
 /*parte dos produtos*/
 .item-resultado {
     padding: 12px;
@@ -59,7 +45,6 @@ border-top: 2px dashed #e0e0e0;
     justify-content: space-between;
     align-items: center;
 }
-
 .item-resultado:hover {
     background-color: #f1f8e9;
 }
