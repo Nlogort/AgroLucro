@@ -221,7 +221,38 @@ function mudarAba(aba){
 }
 
 function renderizarCargas(){
-console.log("Abriu a desgraça da aba de historico graças a Deus")
+const listaContainer= document.getElementById('lista-cargas-salvas');
+const spanTotalAcumulado=document.getElementById('total-acumulado');
+
+if(minhasCargas.length === 0){
+    listaContainer.innerHTML ="<p> Nenhuma carga salva ainda.<p>"
+    spanTotalAcumulado.textContent = "0.00"
+    return;
+}
+let somaLucro =0;
+minhasCargas.forEach(carga => {somaLucro+=carga.lucro;
+})
+spanTotalAcumulado.textContent=somaLucro.toFixed(2);
+
+listaContainer.innerHTML=minhasCargas.map(carga=>{
+const dataFormatada = carga.data.split('-').reverse().join('/');
+const classeLucro = carga.lucro>=0?'lucro-positivo': 'lucro-negativo';
+return(`<div class = "card-carga"> 
+
+     ${dataFormatada}
+    ${carga.perfil}
+    ${carga.produto}
+   
+    ${carga.quantidade}
+    ${carga.gasto.toFixed(2)}
+    
+    <span class="${classeLucro}"> R$ ${carga.lucro.toFixed(2)}</span>
+
+    <button type="button" onclick="excluirCarga(${carga.id})">Excluir</button>
+
+    </div>
+    `)
+    }).join('')
 }
 
 
