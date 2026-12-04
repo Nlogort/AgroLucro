@@ -2,7 +2,13 @@ let listaProdutos = []
 let precoProdutoSelecionado = 0;
 let perfilAtual = 'comprador'
 let minhasCargas = JSON.parse(localStorage.getItem('agrolucro_cargas')) || [];
+//===============================================================
+ function normalizarBusca (texto){
+  
 
+    return String(texto || ""). normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
+ }
+//===============================================================
 fetch('produtos.json')
     .then(resposta => resposta.json())
     .then(dados => {
@@ -21,14 +27,16 @@ const botaoBuscar = document.getElementById('btn-buscar');
 
 //escuta cada tecla digitada pelo usuario
 inputBusca.addEventListener('input', (e) => {
-    const textoDigitado = e.target.value.toLowerCase().trim();
+    const textoDigitado = normalizarBusca(e.target.value).toLowerCase().trim();
+
+    
     //se o usuario apagar tudo limpa caixa de resultados e para por aqui
     if (textoDigitado === "") {
         caixaResultados.innerText = "";
         return;
     }
     // Filtra o nosso JSON de produtos (compara se o nome inclui o que foi digitado)
-    const produtosFiltrados = listaProdutos.filter(produto => produto.nome.toLowerCase().includes(textoDigitado));
+    const produtosFiltrados = listaProdutos.filter(produto => normalizarBusca(produto.nome).toLowerCase().includes(textoDigitado));
     // Mostra os resultados na tela em formato de div
     exibirResultadosNaTela(produtosFiltrados);
 });
@@ -42,17 +50,21 @@ function exibirResultadosNaTela(produtos) {
 
     // Para cada produto encontrado, criamos uma <div> usando .map() e .join('')
 
-    caixaResultados.innerHTML = produtos.map(produto =>
-        `
-        <div class="item-resultado" onclick="selecionarProduto('${produto.nome}', ${produto.preco})">
-            <div class="produto-nome"><strong>${produto.nome}</strong></div>
+    caixaResultados.innerHTML = produtos.map(produto => { const item =separarNomeEmbalagem(produto.nome)
+    
+        return `
+        <div class="item-resultado" onclick="selecionarProduto('${item.nome}', ${produto.preco})">
+            <div class="produto-nome"><strong>${item.nome}</strong></div>
             <div class="produto-detalhes">
-                <span class="badge-embalagem">${produto.embalagem}</span> 
-                <span class="produto-preco">R$ ${produto.preco.toFixed(2)}</span>
+                <span class="badge-embalagem">${item.embalagem||produto.embalagem}</span> 
+                <span class="produto-preco">R$ ${Number(produto.preco||0).toFixed(2)}</span>
             </div>
         </div>
+        
     `
+    }
     ).join('')
+
 
 }
 
@@ -65,12 +77,11 @@ inputBusca.addEventListener('focus', () => {
 
 // BUSCAR COM ENTER=============================================
 function executarBusca() {
-    const termoPesquisado = inputBusca.value.trim().toLowerCase();
+    const termoPesquisado = normalizarBusca(inputBusca.value)
 
     if (termoPesquisado === "") return;
-
-    const produtoEncontrado = listaProdutos.find(produto => produto.nome.toLowerCase().includes(termoPesquisado));
-
+const produtoEncontrado = listaProdutos.find(produto => normalizarBusca(produto.nome).includes(termoPesquisado));
+//ESSA POURA ESTA MODIFICADA LOHO ACIMA DESSA LINHA===================================================================
     if (produtoEncontrado) {
         selecionarProduto(produtoEncontrado.nome, produtoEncontrado.preco);
     } else {
@@ -110,6 +121,8 @@ function selecionarProduto(nome, preco) {
     precoProdutoSelecionado = preco;
     calcularMargem()
     calcularProdutor()
+
+  
 }
 //CALCULADORA DO REVENDEDOR==================================
 function calcularMargem() {
@@ -225,7 +238,7 @@ const listaContainer= document.getElementById('lista-cargas-salvas');
 const spanTotalAcumulado=document.getElementById('total-acumulado');
 
 if(minhasCargas.length === 0){
-    listaContainer.innerHTML ="<p> Nenhuma carga salva ainda.<p>"
+    listaContainer.innerHTML ="<p> Nenhuma carga salva ainda.</p>"
     spanTotalAcumulado.textContent = "0.00"
     return;
 }
@@ -239,22 +252,29 @@ const dataFormatada = carga.data.split('-').reverse().join('/');
 const classeLucro = carga.lucro>=0?'lucro-positivo': 'lucro-negativo';
 return(`<div class = "card-carga"> 
 
-     ${dataFormatada}
-    ${carga.perfil}
-    ${carga.produto}
+     <p>${dataFormatada}</p>
+    <p>Perfil: ${carga.perfil}</p>
+    <p>Carga de: ${carga.produto}</p>
    
-    ${carga.quantidade}
-    ${carga.gasto.toFixed(2)}
+    <p>Quantidade de caixas/maços: ${carga.quantidade}</p>
+    <p>Gasto total: ${carga.gasto.toFixed(2)}</p>
     
-    <span class="${classeLucro}"> R$ ${carga.lucro.toFixed(2)}</span>
+    <span class="${classeLucro}">Lucro R$ ${carga.lucro.toFixed(2)}</span>
 
     <button type="button" onclick="excluirCarga(${carga.id})">Excluir</button>
 
     </div>
     `)
     }).join('')
-}
 
+
+    
+}
+ function excluirCarga(id){
+    minhasCargas = minhasCargas.filter(carga => carga.id !== id);
+    localStorage.setItem('agrolucro_cargas', JSON.stringify(minhasCargas));
+    renderizarCargas()
+ }
 
 
 function salvarCarga(){
@@ -297,3 +317,22 @@ minhasCargas.push(novaCarga);
     alert("Carga salva com sucesso!");
 
 }
+
+function separarNomeEmbalagem(textoCompleto){
+const padraoEscrita = /^([A-ZÀ-Ú0-9\s/.-]+?)([a-z]{1,4}\s*\d*\w*)$/
+const match = textoCompleto.match(padraoEscrita)
+
+
+
+ if (match === null) {
+    
+return { nome: textoCompleto.trim().replace(/([A-ZÀ-Ú]{3,})\1/g, '$1').replace(/\s+/g, ' '), embalagem: "" };
+
+  } else {
+
+   let nomeLimpo = match[1].trim().replace(/([A-ZÀ-Ú]{3,})\1/g, '$1').replace(/\s+/g, ' ');
+    return {nome: nomeLimpo, embalagem: match[2].trim()};
+  }
+ 
+}
+
